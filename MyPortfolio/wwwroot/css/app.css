@@ -971,14 +971,6 @@ body {
     box-shadow: 0 8px 22px rgba(24, 44, 73, 0.25);
 }
 
-.home-details {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 24px;
-    min-width: 0;
-}
-
 @media (max-width: 600px) {
     .home-intro { padding: 16px; }
     .home-photo { width: 72px; height: 72px; }
@@ -992,31 +984,38 @@ body {
         linear-gradient(160deg, #c4e2f8 0%, #9cc9ee 45%, #74acdf 100%);
 }
 
-/* Intro texts spread across the full width */
+/* Intro text next to the photo */
 .home-intro {
     gap: 24px;
 }
 
-.home-intro .mud-typography {
+.home-intro .home-about {
     flex: 1;
-    text-align: center;
+    min-width: 0;
+    max-width: 1050px;
+    text-wrap: balance;
+    margin: 0 auto;
     color: #16385e;
-    letter-spacing: 0.02em;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    text-align: center;
 }
 
 @media (max-width: 600px) {
-    .home-intro { gap: 16px; }
-    .home-details {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+    .home-intro {
+        gap: 12px;
+        padding: 12px;
     }
 
-    .home-intro .mud-typography {
-        flex: none;
-        font-size: 1rem;
+    .home-photo {
+        width: 64px;
+        height: 64px;
+    }
+
+    .home-intro .home-about {
+        font-size: 0.9rem;
+        line-height: 1.45;
         text-align: left;
-        white-space: nowrap;
     }
 }
 
