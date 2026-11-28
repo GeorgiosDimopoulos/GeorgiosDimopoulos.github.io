@@ -1,88 +1,72 @@
-﻿@page "/"
+@page "/"
 
-@using MudBlazor
-@inject NavigationManager Nav
+@* Home page.
+   Styles live in wwwroot/css/app.css (Home page section). *@
 
-<MudContainer MaxWidth="MaxWidth.False" Class="home-full">
-    <div class="home-intro">
-        <MudImage Src="images/me.jpg"
-                  Alt="Georgios Dimopoulos" Class="home-photo" ObjectFit="ObjectFit.Cover" />
-        <MudText Typo="Typo.h6" Class="home-about">
-            Full-stack software developer based in Munich, Germany, worked on projects ranging from
-            gas station management to automotive and industrial automation, using technologies such as .NET, Java and Docker.
-        </MudText>
-    </div>
-    <div class="home-tiles">
-        <div class="home-tile">
-            <MudButton Style="width:100%;
-                height:100%;
-                background-image:
-                linear-gradient(rgba(10, 30, 60, 0.35), rgba(10, 30, 60, 0.35)), url('images/work.png');
-                filter:brightness(1.2);
-                background-size:cover;
-                background-position:center;
-                color:white;"
-                       OnClick="@OnWork">
-                <MudText Typo="Typo.h4" Class="home-tile-title">WORK</MudText>
-            </MudButton>
+<div class="hd">
+    <section class="hd-hero">
+        <div class="hd-hero-text">
+            <p class="hd-eyebrow">Full-stack software developer · Munich</p>
+            <h1 class="hd-name">Georgios Dimopoulos</h1>
+            <p class="hd-lead">
+                I build web applications and backend services, from gas station management
+                to automotive and industrial automation, mostly with .NET, Java and Docker.
+            </p>
+            <ul class="hd-stack" aria-label="Main technologies">
+                <li>.NET / C#</li>
+                <li>SQL</li>
+                <li>Java</li>
+                <li>Python</li>
+                <li>Testing and CI/CD</li>
+                <li>Docker</li>
+            </ul>
+            <div class="hd-stats" role="group" aria-label="At a glance">
+                <div><strong>2020</strong><span>building software since</span></div>
+                <div><strong>4</strong><span>companies</span></div>
+                <div><strong>8</strong><span>side projects</span></div>
+                <div><strong>MSc</strong><span>software engineering</span></div>
+            </div>
         </div>
-        <div class="home-tile">
-            <MudButton Style="width:100%;
-                height:100%;
-                background-image: linear-gradient(rgba(10, 30, 60, 0.35), rgba(10, 30, 60, 0.35)), url('images/code.png');
-                filter:brightness(1.2);
-                background-size:cover;
-                background-position:center;
-                color:white;"
-                       OnClick="@OnProjects">
-                <MudText Typo="Typo.h4" Class="home-tile-title">PROJECTS</MudText>
-            </MudButton>
+
+        <div class="hd-portrait">
+            <div class="hd-portrait-frame">
+                <img src="images/me.jpg" alt="Georgios Dimopoulos" />
+            </div>
+            <div class="hd-badge">
+                <span class="hd-badge-dot" aria-hidden="true"></span>
+                Based in Munich, Germany
+            </div>
         </div>
-        <div class="home-tile">
-            <MudButton Style="width:100%;
-                height:100%;
-                background-image: linear-gradient(rgba(10, 30, 60, 0.35), rgba(10, 30, 60, 0.35)), url('images/uni.png');
-                filter:brightness(1.2);
-                background-size:cover;
-                background-position:center;
-                color:white;"
-                       OnClick="@OnStudies">
-                <MudText Typo="Typo.h4" Class="home-tile-title">STUDIES</MudText>
-            </MudButton>
+    </section>
+
+    <nav class="hd-sections" aria-label="Explore">
+        <a class="hd-section hd-section-featured" href="/projects">
+            <span class="hd-section-title">Projects</span>
+            <span class="hd-section-desc">Side projects in .NET, Blazor and Python, with links to the code.</span>
+            <span class="hd-section-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="hd-section" href="/work">
+            <span class="hd-section-title">Work history</span>
+            <span class="hd-section-desc">Four roles in Munich and Greece, from backend APIs to industrial automation.</span>
+            <span class="hd-section-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="hd-section" href="/studies">
+            <span class="hd-section-title">Studies</span>
+            <span class="hd-section-desc">Bachelor and Master in Software Engineering, University of the Aegean.</span>
+            <span class="hd-section-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="hd-section" href="/life">
+            <span class="hd-section-title">Life chapters</span>
+            <span class="hd-section-desc">From Athens to Samos, Stuttgart and Munich: the places that shaped me.</span>
+            <span class="hd-section-arrow" aria-hidden="true">→</span>
+        </a>
+    </nav>
+
+    <section class="hd-contact">
+        <div>
+            <h2>Have a project or a role in mind?</h2>
+            <p>I'm always happy to hear about interesting work.</p>
         </div>
-        <div class="home-tile">
-            <MudButton Style="width:100%;
-                height:100%;
-                background-image: linear-gradient(rgba(10, 30, 60, 0.35), rgba(10, 30, 60, 0.35)), url('images/park.png');
-                filter:brightness(1.2);
-                background-size:cover;
-                background-position:center;
-                color:white;"
-                       OnClick="@OnLife">
-                <MudText Typo="Typo.h4" Class="home-tile-title">LIFE</MudText>
-            </MudButton>
-        </div>
-    </div>
-</MudContainer>
-
-@code {
-    private void OnStudies()
-    {
-        Nav.NavigateTo("/studies");
-    }
-
-    private void OnProjects()
-    {
-        Nav.NavigateTo("/projects");
-    }
-
-    private void OnWork()
-    {
-        Nav.NavigateTo("/work");
-    }
-
-    private void OnLife()
-    {
-        Nav.NavigateTo("/life");
-    }
-}
+        <a class="hd-btn hd-btn-light" href="/contact">Get in touch</a>
+    </section>
+</div>
