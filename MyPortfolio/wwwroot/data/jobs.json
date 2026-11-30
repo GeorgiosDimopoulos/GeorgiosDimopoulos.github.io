@@ -2,7 +2,7 @@
   {
     "company": "TSG Group",
     "location": "Munich",
-    "summary": "Technical development in the field of gas station solutions. German and English-speaking position.",
+    "summary": "Technical development in the field of gas station solutions. German- and English-speaking position.",
     "startDate": "2024-10-01",
     "endDate": "2026-08-31",
     "positions": [
@@ -20,7 +20,7 @@
           "GitHub",
           "REST APIs",
           "Unit & Integration Tests",
-          "PostGres"
+          "PostgreSQL"
         ]
       },
       {
@@ -97,7 +97,7 @@
         ],
         "tags": [
           "Selenium",
-          "TestRails",
+          "TestRail",
           "E2E Testing",
           "Virtual Machines"
         ]
