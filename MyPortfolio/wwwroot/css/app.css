@@ -617,6 +617,11 @@ body {
     letter-spacing: 0.12em;
 }
 
+.studies-page .studies-projects .studies-eyebrow {
+    color: #14432a !important; /* dark green on the light box */
+    font-size: 0.95rem;
+}
+
 .studies-page .studies-title {
     color: #fff !important;
     font-family: Georgia, 'Times New Roman', serif;
@@ -1224,6 +1229,7 @@ body {
 }
 
 .studies-page .event-text {
+    white-space: pre-line; /* line breaks from events.json */
     margin: 6px 0 0;
     color: #2f4a39;
     font-size: 0.86rem;
@@ -1314,13 +1320,13 @@ body {
 }
 
 /* ===== Projects page ===== */
-.projects-page .events-grid {
+.studies-page .events-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 14px;
 }
 
-.projects-page .events-grid .studies-event {
+.studies-page .events-grid .studies-event {
     margin: 0;
 }
 
@@ -1377,8 +1383,20 @@ body {
     border-radius: 999px;
 }
 
-.projects-page .projects-events {
-    margin-top: 36px;
+.studies-page .studies-events {
+    outline: none;
+}
+
+/* Languages block under Education: cards side by side, half the width each */
+.studies-page .studies-languages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+    .studies-page .studies-languages { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -1421,7 +1439,7 @@ body {
     color: #1b3558 !important;
 }
 
-/* Projects page: light red instead of green for the header card and Hackathons & Summits */
+/* Projects page: light red instead of green for the header card */
 .projects-page {
     --studies-ink: #4a1f1b;
     --studies-muted: #7a524d;
@@ -1440,26 +1458,11 @@ body {
 .projects-page .studies-profile .studies-eyebrow { color: #ffe1dd !important; }
 .projects-page .studies-profile .studies-intro { color: #ffeceb !important; }
 
-.projects-page .projects-events .studies-event {
-    background: #fff7f6;
-}
-
-.projects-page .projects-events .event-year {
-    background: #fbe1dd;
-}
-
-.projects-page .projects-events .event-title a {
-    text-decoration-color: rgba(217, 119, 108, 0.5);
-}
-
-.projects-page .projects-events .event-tag {
-    background: #fdecea;
-    border-color: #f0c2bc;
-}
-
-.projects-page .projects-events .event-meta,
-.projects-page .projects-events .event-text {
-    color: var(--studies-muted);
+.projects-page .projects-hackathons {
+    min-height: 48px;
+    font-weight: 600;
+    text-transform: none;
+    border-radius: 12px;
 }
 
 /* ===== Home page ===== */
@@ -1603,7 +1606,7 @@ body {
     z-index: -2;
 }
 
-/* one shared navy wash so the four different photos read as a set */
+/* one shared navy wash so the different pictures read as a set */
 .hd-tile::before {
     content: "";
     position: absolute;
@@ -1863,6 +1866,7 @@ a.ct-value:hover { color: #b9d3ee; }
 .app-root:has(.hd) {
     background:
         radial-gradient(ellipse 70% 60% at 85% 0%, rgba(120, 160, 205, 0.28), transparent 70%),
+        radial-gradient(ellipse 60% 70% at 0% 75%, rgba(24, 56, 100, 0.6), rgba(45, 88, 140, 0.25) 50%, transparent 75%),
         linear-gradient(180deg, #d9e6f3 0px, #e6eef7 300px, var(--paper) 560px);
 }
 
@@ -1879,8 +1883,6 @@ a.ct-value:hover { color: #b9d3ee; }
     border: 0;
 }
 
-/* Home: wider layout. Header, hero and footer use the same width as the tiles,
-   so the text sits further left and the photo and menu further right. */
 @media (min-width: 761px) {
     .app-root:has(.hd) .site-header,
     .app-root:has(.hd) .site-main,
@@ -1889,7 +1891,41 @@ a.ct-value:hover { color: #b9d3ee; }
     }
 }
 
-/* intro on one line where there is room for it */
-@media (min-width: 1400px) {
-    .hd-lead { max-width: none; white-space: nowrap; }
+/* ===== Skills cards (on the Projects & Skills page) ===== */
+.sk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
 }
+
+.sk-card {
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--mist-line);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+}
+
+.sk-card h2 { margin: 0 0 12px; color: var(--navy); font-size: 1.15rem; }
+
+.sk-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sk-card li {
+    padding: 5px 12px;
+    color: var(--accent-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--mist);
+    border: 1px solid var(--mist-line);
+    border-radius: 999px;
+}
+
+@media (max-width: 960px) { .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sk-grid { grid-template-columns: 1fr; } }

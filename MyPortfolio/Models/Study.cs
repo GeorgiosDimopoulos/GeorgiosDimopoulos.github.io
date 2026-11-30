@@ -12,4 +12,7 @@ public record Study(
     string? Department = null,
     string? Badge = null,
     string? Description = null,
-    string? Note = null);
+    string? Note = null,
+    IReadOnlyList<LessonGroup>? LessonGroups = null);
+
+public record LessonGroup(string Name, IReadOnlyList<string> Lessons);

@@ -6,21 +6,60 @@
 
 @inject IPortfolioService PortfolioService
 
-<PageTitle>Projects | Georgios Dimopoulos</PageTitle>
+<PageTitle>Projects &amp; Skills | Georgios Dimopoulos</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="portfolio-page studies-page projects-page">
     <MudStack Spacing="3">
         <MudPaper Elevation="0" Class="studies-profile pa-5">
             <MudText Typo="Typo.overline" Class="studies-eyebrow">BUILDING &amp; SHARING</MudText>
-            <MudText Typo="Typo.h3" Class="studies-title">Projects</MudText>
-            <MudText Typo="Typo.body1" Class="studies-intro">Side projects, hackathons and summits.</MudText>
+            <MudText Typo="Typo.h3" Class="studies-title">Projects &amp; Skills</MudText>
+            <MudText Typo="Typo.body1" Class="studies-intro">My main technologies and side projects.</MudText>
         </MudPaper>
+
+        <div class="sk-grid">
+            <section class="sk-card">
+                <h2>Backend</h2>
+                <ul>
+                    <li>ASP.NET Core</li>
+                    <li>Java Spring Boot</li>
+                    <li>Python Flask</li>
+                </ul>
+            </section>
+            <section class="sk-card">
+                <h2>Frontend &amp; Mobile</h2>
+                <ul>
+                    <li>Blazor</li>
+                    <li>MAUI</li>
+                    <li>WPF</li>
+                    <li>Android</li>
+                    <li>HTML</li>
+                </ul>
+            </section>
+            <section class="sk-card">
+                <h2>Data</h2>
+                <ul>
+                    <li>SQL Server</li>
+                    <li>PostgreSQL</li>
+                    <li>EF Core</li>
+                    <li>PL SQL</li>
+                </ul>
+            </section>
+            <section class="sk-card">
+                <h2>DevOps &amp; Testing</h2>
+                <ul>
+                    <li>Docker</li>
+                    <li>GitHub Actions</li>
+                    <li>Azure</li>
+                    <li>xUnit</li>
+                </ul>
+            </section>
+        </div>
 
         @if (_loadFailed)
         {
             <MudAlert Severity="Severity.Error">Could not load this section.</MudAlert>
         }
-        else if (_projects is null || _events is null)
+        else if (_projects is null)
         {
             <MudProgressCircular Indeterminate="true" />
         }
@@ -46,46 +85,10 @@
                 See all my projects on GitHub
             </MudButton>
 
-            <div class="projects-events">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
-                    <MudText Typo="Typo.h5">Hackathons &amp; Summits</MudText>
-                    <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success">
-                        @_events.Count events
-                    </MudChip>
-                </MudStack>
-                <div class="events-grid">
-                    @foreach (var techEvent in _events)
-                    {
-                        <MudPaper Elevation="0" Class="studies-event pa-3">
-                            <div class="event-head">
-                                <span class="event-title">@techEvent.Title</span>
-                                @if (techEvent.Years is not null)
-                                {
-                                    <span class="event-year">@techEvent.Years</span>
-                                }
-                            </div>
-                            <div class="event-meta">
-                                <MudIcon Icon="@Icons.Material.Filled.Place" Size="Size.Small" />
-                                <span>@techEvent.Location</span>
-                                @if (techEvent.Award is not null)
-                                {
-                                    <span class="event-award">🏆 @techEvent.Award</span>
-                                }
-                            </div>
-                            <p class="event-text">@techEvent.Description</p>
-                            @if (techEvent.Tags.Count > 0)
-                            {
-                                <div class="event-tags">
-                                    @foreach (var tag in techEvent.Tags)
-                                    {
-                                        <span class="event-tag">@tag</span>
-                                    }
-                                </div>
-                            }
-                        </MudPaper>
-                    }
-                </div>
-            </div>
+            <MudButton Href="/studies#hackathons" Variant="Variant.Outlined" Color="Color.Success" FullWidth="true"
+                       EndIcon="@Icons.Material.Filled.ArrowForward" Class="projects-hackathons">
+                Want to see my extra projects from hackathons during my studies?
+            </MudButton>
         }
     </MudStack>
 </MudContainer>
@@ -94,14 +97,12 @@
 {
     private bool _loadFailed;
     private IReadOnlyList<Project>? _projects;
-    private IReadOnlyList<TechEvent>? _events;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
             _projects = await PortfolioService.GetProjectsAsync();
-            _events = await PortfolioService.GetTechEventsAsync();
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException)
         {

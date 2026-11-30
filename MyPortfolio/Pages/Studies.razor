@@ -5,6 +5,8 @@
 @using MyPortfolio.Services
 
 @inject IStudiesService StudiesService
+@inject IPortfolioService PortfolioService
+@inject NavigationManager Nav
 
 <PageTitle>Studies | Georgios Dimopoulos</PageTitle>
 
@@ -18,45 +20,16 @@
                 <MudStack Spacing="1">
                     <MudText Typo="Typo.overline" Class="studies-eyebrow">DEVELOPER PROFILE / LEARNING</MudText>
                     <MudText Typo="Typo.h3" Class="studies-title">Studies &amp; Languages</MudText>
-                    <MudText Typo="Typo.body1" Class="studies-intro">What I studied, where I studied, and how I keep learning with others.</MudText>
+                    <MudText Typo="Typo.body1" Class="studies-intro">What I studied, where I learned, and how I manage developing with others.</MudText>
                 </MudStack>
             </MudStack>
-        </MudPaper>
-
-        <MudPaper Elevation="0" Class="studies-overview pa-4">
-            <MudGrid Spacing="2">
-                <MudItem xs="6" sm="3">
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.h6">1</MudText>
-                        <MudText Typo="Typo.caption">Field of study</MudText>
-                    </MudStack>
-                </MudItem>
-                <MudItem xs="6" sm="3">
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.h6">2</MudText>
-                        <MudText Typo="Typo.caption">Universities</MudText>
-                    </MudStack>
-                </MudItem>
-                <MudItem xs="6" sm="3">
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.h6">3</MudText>
-                        <MudText Typo="Typo.caption">Hackathons</MudText>
-                    </MudStack>
-                </MudItem>
-                <MudItem xs="6" sm="3">
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.h6">Multiple</MudText>
-                        <MudText Typo="Typo.caption">Side projects</MudText>
-                    </MudStack>
-                </MudItem>
-            </MudGrid>
         </MudPaper>
 
         @if (_loadFailed)
         {
             <MudAlert Severity="Severity.Error">Could not load this section.</MudAlert>
         }
-        else if (_studies is null || _languages is null)
+        else if (_studies is null || _languages is null || _events is null)
         {
             <MudProgressCircular Indeterminate="true" />
         }
@@ -106,6 +79,13 @@
                                                 <MudText Typo="Typo.subtitle2" Class="studies-eyebrow">Tools &amp; Programming languages</MudText>
                                             }
                                             <ul class="studies-list">
+                                                @if (study.LessonGroups is not null)
+                                                {
+                                                    @foreach (var group in study.LessonGroups)
+                                                    {
+                                                        <li><b>@group.Name:</b> @string.Join(", ", group.Lessons)</li>
+                                                    }
+                                                }
                                                 @if (study.Lessons.Count > 0)
                                                 {
                                                     <li><b>Lessons:</b> @string.Join(", ", study.Lessons)</li>
@@ -128,37 +108,68 @@
                                 </MudStack>
                             </MudPaper>
                         }
+
+                        <div class="studies-languages">
+                            @foreach (var language in _languages)
+                            {
+                                <MudPaper Elevation="0" Class="studies-language pa-4">
+                                    <MudStack Spacing="1" AlignItems="AlignItems.Center">
+                                        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+                                            <MudText Typo="Typo.h6">@language.Name · @language.Certificate</MudText>
+                                            <MudChip T="string" Size="Size.Small" Variant="Variant.Filled" Color="Color.Success">@language.Level</MudChip>
+                                        </MudStack>
+                                        @foreach (var experience in language.Experiences)
+                                        {
+                                            <MudText Typo="Typo.body2">@experience</MudText>
+                                        }
+                                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success">@language.Certificate</MudChip>
+                                    </MudStack>
+                                </MudPaper>
+                            }
+                        </div>
                     </MudStack>
                 </MudItem>
                 <MudItem xs="12" md="4">
-                    <MudStack Spacing="2">
-                        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
-                            <MudText Typo="Typo.h5">Languages</MudText>
-                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success">Proficiency</MudChip>
+                    <div class="studies-events" id="hackathons" tabindex="-1" @ref="_hackathons">
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+                            <MudText Typo="Typo.h5">Hackathons, Projects &amp; Summit</MudText>
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success">
+                                @_events.Count events
+                            </MudChip>
                         </MudStack>
-
-                        @foreach (var language in _languages)
-                        {
-                            <MudPaper Elevation="0" Class="studies-language pa-4">
-                                <MudStack Spacing="1" AlignItems="AlignItems.Center">
-                                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
-                                        <MudText Typo="Typo.h6">@language.Name · @language.Certificate</MudText>
-                                        <MudChip T="string" Size="Size.Small" Variant="Variant.Filled" Color="Color.Success">@language.Level</MudChip>
-                                    </MudStack>
-                                    @foreach (var experience in language.Experiences)
+                        <div class="events-grid">
+                            @foreach (var techEvent in _events)
+                            {
+                                <MudPaper Elevation="0" Class="studies-event pa-3">
+                                    <div class="event-head">
+                                        <span class="event-title">@techEvent.Title</span>
+                                        @if (techEvent.Years is not null)
+                                        {
+                                            <span class="event-year">@techEvent.Years</span>
+                                        }
+                                    </div>
+                                    <div class="event-meta">
+                                        <MudIcon Icon="@Icons.Material.Filled.Place" Size="Size.Small" />
+                                        <span>@techEvent.Location</span>
+                                        @if (techEvent.Award is not null)
+                                        {
+                                            <span class="event-award">🏆 @techEvent.Award</span>
+                                        }
+                                    </div>
+                                    <p class="event-text">@techEvent.Description</p>
+                                    @if (techEvent.Tags.Count > 0)
                                     {
-                                        <MudText Typo="Typo.body2">@experience</MudText>
+                                        <div class="event-tags">
+                                            @foreach (var tag in techEvent.Tags)
+                                            {
+                                                <span class="event-tag">@tag</span>
+                                            }
+                                        </div>
                                     }
-                                    <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success">@language.Certificate</MudChip>
-                                </MudStack>
-                            </MudPaper>
-                        }
-
-                        <MudAlert Severity="Severity.Success" Variant="Variant.Outlined" Class="studies-learning-note">
-                            <MudText Typo="Typo.subtitle2">Learning by doing</MudText>
-                            <MudText Typo="Typo.body2">Team projects and real-world collaboration have been an important part of my education.</MudText>
-                        </MudAlert>
-                    </MudStack>
+                                </MudPaper>
+                            }
+                        </div>
+                    </div>
                 </MudItem>
             </MudGrid>
         }
@@ -173,6 +184,9 @@
     private bool _loadFailed;
     private IReadOnlyList<Study>? _studies;
     private IReadOnlyList<Language>? _languages;
+    private IReadOnlyList<TechEvent>? _events;
+    private ElementReference _hackathons;
+    private bool _scrolled;
 
     protected override async Task OnInitializedAsync()
     {
@@ -180,10 +194,22 @@
         {
             _studies = await StudiesService.GetStudiesAsync();
             _languages = await StudiesService.GetLanguagesAsync();
+            _events = await PortfolioService.GetTechEventsAsync();
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException)
         {
             _loadFailed = true;
+        }
+    }
+
+    // The section appears only after the data has loaded, so the browser cannot jump to #hackathons by itself.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_scrolled && !_loadFailed && _events is not null && _studies is not null && _languages is not null
+            && Nav.Uri.EndsWith("#hackathons"))
+        {
+            _scrolled = true;
+            await _hackathons.FocusAsync();
         }
     }
 

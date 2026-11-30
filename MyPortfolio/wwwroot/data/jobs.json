@@ -7,21 +7,34 @@
     "endDate": "2026-08-31",
     "positions": [
       {
-        "title": "Backend and Web Development",
-        "durationMonths": 22,
+        "title": "Web Development",
+        "durationMonths": 12,
         "points": [
           "Gas station management web application (main project)",
           "APIs, validation and integration tests for transactions, accounts and vouchers",
-          "UI: data grids, filters, sorting, dialogs, error handling and notifications",
-          "Small, isolated adjustments to a legacy production project"
+          "UI: data grids, filters, sorting, dialogs, error handling and notifications"
         ],
         "tags": [
           ".NET",
           "Blazor",
+          "GitHub",
           "REST APIs",
-          "Integration Tests",
-          "DataGrids",
-          "Python"
+          "Unit & Integration Tests",
+          "PostGres"
+        ]
+      },
+      {
+        "durationMonths": 10,
+        "title": "Python on Raspberry Pi",
+        "points": [
+          "Python application set up and configured via terminal on Raspberry Pi devices",
+          "Small, isolated adjustments to a legacy production project"
+        ],
+        "tags": [
+          "Python",
+          "Raspberry Pi",
+          "Terminals",
+          "Testing"
         ]
       }
     ]
@@ -44,11 +57,9 @@
         ],
         "tags": [
           ".NET WPF",
-          "gRPC",
-          "Java",
-          "Spring Boot",
-          "Oracle",
-          "PL/SQL"
+          "gRPC Data",
+          "Java Spring Boot",
+          "Oracle PL/SQL"
         ]
       }
     ]
@@ -71,12 +82,10 @@
         "tags": [
           "ASP.NET",
           "EF Core",
-          "Docker",
-          "Jenkins",
-          "GitHub",
-          "Scrum",
-          "Jira",
-          "Confluence"
+          "Docker DevOps",
+          "Jenkins Pipelines",          
+          "Scrum and Agile",
+          "Jira and Confluence"
         ]
       },
       {
@@ -88,7 +97,7 @@
         ],
         "tags": [
           "Selenium",
-          "TestRail",
+          "TestRails",
           "E2E Testing",
           "Virtual Machines"
         ]
@@ -122,10 +131,10 @@
           "Updates of the cashier application"
         ],
         "tags": [
-          "VB",
-          "Access",
+          "VB Access",
           "MSSQL",
-          "IIS"
+          "IIS",
+          "Consulting"
         ]
       }
     ]
