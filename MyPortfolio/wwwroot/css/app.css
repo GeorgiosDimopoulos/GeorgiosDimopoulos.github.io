@@ -1522,11 +1522,25 @@ body {
     font-weight: 600;
 }
 
-/* Portrait */
+.hd-stack li.hd-stack-more {       
+    border: none;
+    background: none;
+    padding: 5px 4px;
+}
+
+.hd-stack-more a {
+    color: var(--accent, #1E4E8C);
+    text-decoration: none;
+}
+
+.hd-stack-more a:hover {       
+    text-decoration: underline;
+}
+
 .hd-portrait {
     position: relative;
     justify-self: end;
-    margin-right: 22px; /* room for the offset backdrop card */
+    margin-right: 22px;
     width: 170px;
     max-width: 100%;
 }
