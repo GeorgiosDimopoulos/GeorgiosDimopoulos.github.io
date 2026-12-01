@@ -232,26 +232,29 @@ body {
 .lang-switch {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--ink);
 }
 
 .lang-btn {
-    padding: 4px 8px;
-    border: 1px solid transparent;
-    border-radius: 6px;
+    padding: 4px 11px;
+    border: 0;
+    border-radius: 999px;
     background: transparent;
-    color: var(--muted);
+    color: #c5d2e0;
     font: inherit;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     cursor: pointer;
-    transition: color 160ms ease, border-color 160ms ease;
+    transition: color 160ms ease, background-color 160ms ease;
 }
 
 .lang-btn:hover,
 .lang-btn:focus-visible {
-    color: var(--accent-dark);
+    color: #fff;
 }
 
 .lang-btn:focus-visible {
@@ -260,8 +263,13 @@ body {
 }
 
 .lang-btn-active {
-    color: var(--accent-dark);
-    border-color: var(--line);
+    background: #fff;
+    color: var(--ink);
+}
+
+.lang-btn-active:hover,
+.lang-btn-active:focus-visible {
+    color: var(--ink);
 }
 
 .portfolio-page {
