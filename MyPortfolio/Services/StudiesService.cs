@@ -3,11 +3,11 @@ using MyPortfolio.Models;
 
 namespace MyPortfolio.Services;
 
-public class StudiesService(HttpClient http) : IStudiesService
+public class StudiesService(HttpClient http, ILocalizationService localization) : IStudiesService
 {
     public async Task<IReadOnlyList<Study>> GetStudiesAsync() =>
-        await http.GetFromJsonAsync<List<Study>>("data/en/studies.json") ?? [];
+        await http.GetFromJsonAsync<List<Study>>($"data/{localization.CurrentLanguage}/studies.json") ?? [];
 
     public async Task<IReadOnlyList<Language>> GetLanguagesAsync() =>
-        await http.GetFromJsonAsync<List<Language>>("data/en/languages.json") ?? [];
+        await http.GetFromJsonAsync<List<Language>>($"data/{localization.CurrentLanguage}/languages.json") ?? [];
 }

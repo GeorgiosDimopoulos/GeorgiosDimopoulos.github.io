@@ -4,6 +4,7 @@
 @inject ILocalizationService LocalizationService
 
 @inherits LayoutComponentBase
+@implements IDisposable
 
 <MudThemeProvider />
 <MudDialogProvider />
@@ -11,7 +12,7 @@
 
 <div class="app-root">
     <header class="site-header">
-        <nav class="site-nav" aria-label="Main navigation">
+        <nav class="site-nav" aria-label="@LocalizationService.GetText("nav.label")">
             <a href="/">@LocalizationService.GetText("nav.home")</a>
             <a href="/work">@LocalizationService.GetText("nav.work")</a>
             <a href="/projects">@LocalizationService.GetText("nav.projects")</a>
@@ -19,13 +20,50 @@
             <a href="/life">@LocalizationService.GetText("nav.life")</a>
             <a href="/contact">@LocalizationService.GetText("nav.contact")</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="@LocalizationService.GetText("nav.language")">
+            @foreach (var (code, label) in _languages)
+            {
+                <button type="button"
+                        class="@(code == LocalizationService.CurrentLanguage ? "lang-btn lang-btn-active" : "lang-btn")"
+                        aria-pressed="@(code == LocalizationService.CurrentLanguage ? "true" : "false")"
+                        @onclick="() => SwitchLanguage(code)">
+                    @label
+                </button>
+            }
+        </div>
     </header>
 
     <main class="site-main">
-        @Body
+        @* The key makes Blazor recreate the page when the language changes, so it reloads its data. *@        <div @key="LocalizationService.CurrentLanguage">
+            @Body
+        </div>
     </main>
     <footer class="site-footer">
         <span>@LocalizationService.GetText("footer.name")</span>
         <span>@LocalizationService.GetText("footer.role")</span>
     </footer>
 </div>
+
+@code {
+    private static readonly (string Code, string Label)[] _languages =
+    [
+        ("en", "EN"),
+        ("de", "DE"),
+    ];
+
+    protected override void OnInitialized() =>
+        LocalizationService.LanguageChanged += OnLanguageChanged;
+
+    private async Task SwitchLanguage(string code)
+    {
+        if (code != LocalizationService.CurrentLanguage)
+        {
+            await LocalizationService.LoadAsync(code);
+        }
+    }
+
+    private void OnLanguageChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() =>
+        LocalizationService.LanguageChanged -= OnLanguageChanged;
+}
