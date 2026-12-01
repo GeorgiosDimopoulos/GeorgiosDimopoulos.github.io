@@ -1,0 +1,53 @@
+[
+  {
+    "title": "Bachelor & Master in Software Engineering",
+    "department": "Informatics",
+    "university": "University of the Aegean",
+    "location": "Samos, Greece",
+    "startYear": 2014,
+    "endYear": 2019,
+    "badge": "Degree",
+    "description": "Studies in software engineering, alongside practical team projects and events with the wider technology community.",
+    "lessons": [],
+    "lessonGroups": [
+      { "name": "Programming", "lessons": ["Java Programming", "Data Structures", "Algorithms & Complexity", "Internet Programming"] },
+      { "name": "Software Engineering", "lessons": ["Software Technology", "Analysis & Design", "IT Project Management"] },
+      { "name": "Data & AI", "lessons": ["Databases I & II", "Artificial Intelligence"] },
+      { "name": "Systems & Networks", "lessons": ["Computer Networks", "Distributed Systems", "Computer Architecture", "Security"] },
+      { "name": "Mathematics", "lessons": ["Discrete Mathematics", "Linear Algebra", "Probability & Statistics"] }
+    ],
+    "programmingLanguages": [
+      "Java",
+      "C#",
+      "C++",
+      "HTML",
+      "CSS",
+      "Xamarin Android",
+      "Assembly",
+      "C"
+    ],
+    "projects": [
+      "Scrabble",
+      "Calculator",
+      "Currency Converter",
+      "Bingo Game"
+    ]
+  },
+  {
+    "title": "Informatics",
+    "university": "University of Stuttgart · Vaihingen",
+    "location": "Stuttgart, Germany",
+    "startYear": 2013,
+    "endYear": 2014,
+    "note": "2 semesters",
+    "lessons": [
+      "Programmierung",
+      "Physik 1",
+      "Elektrotechnische GL",
+      "Datenstrukturen und Algorithmen",
+      "Höhere Mathematik 1"
+    ],
+    "programmingLanguages": [],
+    "projects": []
+  }
+]
