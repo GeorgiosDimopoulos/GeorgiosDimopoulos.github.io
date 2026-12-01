@@ -6,5 +6,5 @@ namespace MyPortfolio.Services;
 public class LifeService(HttpClient http) : ILifeService
 {
     public async Task<IReadOnlyList<LifeChapter>> GetLifeChaptersAsync() =>
-        await http.GetFromJsonAsync<List<LifeChapter>>("data/life.json") ?? [];
+        await http.GetFromJsonAsync<List<LifeChapter>>("data/en/life.json") ?? [];
 }

@@ -6,5 +6,5 @@ namespace MyPortfolio.Services;
 public class JobsService(HttpClient http) : IJobsService
 {
     public async Task<IReadOnlyList<Job>> GetJobsAsync() =>
-        await http.GetFromJsonAsync<List<Job>>("data/jobs.json") ?? [];
+        await http.GetFromJsonAsync<List<Job>>("data/en/jobs.json") ?? [];
 }

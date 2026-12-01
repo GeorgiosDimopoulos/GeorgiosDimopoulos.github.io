@@ -1,5 +1,10 @@
 {
     "nav.home": "Home",
     "nav.work": "About",
-    "footer.role": "Software developer · Munich, Germany"
+    "footer.role": "Software developer · Munich, Germany",
+    "nav.projects": "Projects",
+    "nav.studies": "Studies",
+    "nav.life": "Life",
+    "nav.contact": "Contact",
+    "footer.name": "Georgios Dimopoulos"
 }

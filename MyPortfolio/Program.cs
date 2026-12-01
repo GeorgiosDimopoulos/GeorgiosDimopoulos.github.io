@@ -14,6 +14,7 @@ builder.Services.AddScoped<IPortfolioService, PortfolioService>();
 builder.Services.AddScoped<IJobsService, JobsService>();
 builder.Services.AddScoped<ILifeService, LifeService>();
 builder.Services.AddScoped<IStudiesService, StudiesService>();
+builder.Services.AddScoped<ILocalizationService, LocalizationService>();
 
 builder.Services.AddMudServices();
 
