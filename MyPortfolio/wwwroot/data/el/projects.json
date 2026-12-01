@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Stelexaras Camps App",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/StelexarasApp",
+    "tech": ".NET C#",
+    "description": "Ένα σύστημα διαχείρισης για καλοκαιρινές κατασκηνώσεις. Βοηθά το προσωπικό της κατασκήνωσης (ανθρώπινο δυναμικό και αρχηγούς ομάδων) να παρακολουθεί σε πραγματικό χρόνο την οργάνωση των παιδιών, το προσωπικό και τη δομή της κατασκήνωσης (π.χ. σκηνές, κοινότητες)."
+  },
+  {
+    "name": "Spotify Songs Tracker",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/SpotifySongsTracker",
+    "tech": "ASP.NET C#",
+    "description": "Το SpotifySongsTracker βοηθά τους χρήστες να παρακολουθούν τις αγαπημένες τους playlists και τραγούδια στο Spotify. Η εφαρμογή χρησιμοποιεί το OAuth του Spotify για την ταυτοποίηση, και οι χρήστες πρέπει να δώσουν τα δικά τους διαπιστευτήρια."
+  },
+  {
+    "name": "UEFA Ranking App",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/UEFA-Ranking-App",
+    "tech": "Blazor C#",
+    "description": "Το FootballRankings παρακολουθεί κατατάξεις με βάση τους ευρωπαϊκούς αγώνες συλλόγων της UEFA στις τρεις κύριες διοργανώσεις. Το έργο προορίζεται μόνο για μη εμπορική χρήση."
+  },
+  {
+    "name": "Greek Müncheners",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/GreekMuencheners",
+    "tech": "HTML - CSS",
+    "description": "Ένας ιστότοπος για την ελληνική κοινότητα του Μονάχου, φτιαγμένος με Blazor. Περιλαμβάνει ημερολόγιο με επερχόμενες εκδηλώσεις, λίστα με τις ομάδες WhatsApp της κοινότητας, φόρμα επικοινωνίας και ιστορικό παλαιότερων εκδηλώσεων."
+  },
+  {
+    "name": "Volleyball Notie",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/VolleyNotie",
+    "tech": "Python",
+    "description": "Ένας scraper σε Python που ελέγχει το δημόσιο περιεχόμενο HTML ενός ιστότοπου αγώνων βόλεϊ και μας ειδοποιεί με email για νέους αγώνες."
+  },
+  {
+    "name": "Emergy",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/Emergy",
+    "tech": "WPF και Xamarin C#",
+    "description": "Εφαρμογή SOS (Xamarin Forms) για χρήστες που χάνονται, με μια εφαρμογή για δημοτικές υπηρεσίες (WPF) ώστε να τους εντοπίζουν."
+  },
+  {
+    "name": "Thesis",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/Thesis",
+    "tech": "Jupyter Notebook και Python",
+    "description": "Πτυχιακή εργασία: ανάλυση του πώς η τεχνική Universal Language Model Fine-tuning (ULMFiT), που αναπτύχθηκε από το fast.ai, μπορεί να εφαρμοστεί σε προβλήματα κατηγοριοποίησης κειμένου."
+  },
+  {
+    "name": "MyEncryptedMessaging",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/MyEncryptedMessaging",
+    "tech": "Console C#",
+    "description": "Ασφάλεια στο Cloud - Μια απλή προσπάθεια κρυπτογραφημένων μηνυμάτων. Κωδικοποιούμε και αποκωδικοποιούμε μηνύματα με ένα κόλπο βασισμένο σε πραγματικά χρονικά διαστήματα."
+  }
+]

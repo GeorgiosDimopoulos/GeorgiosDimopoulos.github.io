@@ -5,19 +5,20 @@
 @using MyPortfolio.Services
 
 @inject ILifeService LifeService
+@inject ILocalizationService LocalizationService
 
-<PageTitle>Life | Georgios Dimopoulos</PageTitle>
+<PageTitle>@LocalizationService.GetText("life.pageTitle")</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="portfolio-page life-page">
     <MudStack Spacing="2">
         <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween"
                   Class="life-section-heading">
-            <MudText Typo="Typo.h5">Places &amp; milestones</MudText>
-            <MudText Typo="Typo.overline">ATHENS → STUTTGART → SAMOS → ATHENS → MUNICH</MudText>
+            <MudText Typo="Typo.h5">@LocalizationService.GetText("life.title")</MudText>
+            <MudText Typo="Typo.overline">@LocalizationService.GetText("life.route")</MudText>
         </MudStack>
         @if (_loadFailed)
         {
-            <MudAlert Severity="Severity.Error">Could not load this section.</MudAlert>
+            <MudAlert Severity="Severity.Error">@LocalizationService.GetText("common.loadFailed")</MudAlert>
         }
         else if (_chapters is null)
         {
@@ -30,7 +31,9 @@
                 {
                     var chapter = _chapters[i];
                     var isCurrent = i == 0;
-                    var label = isCurrent ? "CURRENT CHAPTER" : $"CHAPTER {_chapters.Count - i:00}";
+                    var label = isCurrent
+                        ? LocalizationService.GetText("life.currentChapter")
+                        : string.Format(LocalizationService.GetText("life.chapter"), (_chapters.Count - i).ToString("00"));
 
                     <MudTimelineItem Icon="@GetIcon(chapter.Icon)" Color="Color.Warning">
                         <MudPaper Elevation="0"
@@ -62,13 +65,13 @@
             <MudItem xs="12" sm="6">
                 <MudButton Href="/studies" Variant="Variant.Outlined" Color="Color.Warning"
                            EndIcon="@Icons.Material.Filled.ArrowForward" FullWidth="true">
-                    Explore my studies
+                    @LocalizationService.GetText("life.exploreStudies")
                 </MudButton>
             </MudItem>
             <MudItem xs="12" sm="6">
                 <MudButton Href="/work" Variant="Variant.Outlined" Color="Color.Warning"
                            EndIcon="@Icons.Material.Filled.ArrowForward" FullWidth="true">
-                    Explore my work
+                    @LocalizationService.GetText("life.exploreWork")
                 </MudButton>
             </MudItem>
         </MudGrid>

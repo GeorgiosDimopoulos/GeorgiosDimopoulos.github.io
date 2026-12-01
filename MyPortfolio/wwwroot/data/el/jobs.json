@@ -1,0 +1,142 @@
+[
+  {
+    "company": "TSG Group",
+    "location": "Μόναχο",
+    "summary": "Τεχνική ανάπτυξη στον τομέα των λύσεων για πρατήρια καυσίμων. Θέση με γερμανική και αγγλική γλώσσα.",
+    "startDate": "2024-10-01",
+    "endDate": "2026-08-31",
+    "positions": [
+      {
+        "title": "Ανάπτυξη Web",
+        "durationMonths": 12,
+        "points": [
+          "Διαδικτυακή εφαρμογή διαχείρισης πρατηρίων καυσίμων (κύριο έργο)",
+          "APIs, επικύρωση δεδομένων και integration tests για συναλλαγές, λογαριασμούς και κουπόνια",
+          "UI: πίνακες δεδομένων, φίλτρα, ταξινόμηση, παράθυρα διαλόγου, διαχείριση σφαλμάτων και ειδοποιήσεις"
+        ],
+        "tags": [
+          ".NET",
+          "Blazor",
+          "GitHub",
+          "REST APIs",
+          "Unit & Integration Tests",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "durationMonths": 10,
+        "title": "Python σε Raspberry Pi",
+        "points": [
+          "Εγκατάσταση και παραμετροποίηση εφαρμογής Python μέσω τερματικού σε συσκευές Raspberry Pi",
+          "Μικρές, απομονωμένες προσαρμογές σε ένα legacy έργο παραγωγής"
+        ],
+        "tags": [
+          "Python",
+          "Raspberry Pi",
+          "Terminals",
+          "Testing"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Volke Consulting Engineers",
+    "location": "BMW Group, Μόναχο",
+    "summary": "Τεχνική ανάπτυξη στη μηχανολογία αυτοκινήτου. Θέση με γερμανική γλώσσα.",
+    "startDate": "2024-02-01",
+    "endDate": "2024-07-31",
+    "positions": [
+      {
+        "title": "Ανάπτυξη Backend και Βάσεων Δεδομένων",
+        "durationMonths": 6,
+        "points": [
+          "Desktop frontend με απομακρυσμένη πρόσβαση σε δεδομένα",
+          "Middleware για ενορχήστρωση υπηρεσιών και ενσωματώσεις",
+          "Scripts βάσεων δεδομένων: ερωτήματα, procedures, συντήρηση",
+          "Παραδόσεις, τεκμηρίωση και συνεργασία μεταξύ ομάδων στα γερμανικά"
+        ],
+        "tags": [
+          ".NET WPF",
+          "gRPC Data",
+          "Java Spring Boot",
+          "Oracle PL/SQL"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Grenzebach Maschinenbau GmbH Hellas",
+    "location": "Αθήνα",
+    "summary": "Ρομποτική και βιομηχανικός αυτοματισμός για κοπή γυαλιού. Θέση με αγγλική γλώσσα.",
+    "startDate": "2021-09-01",
+    "endDate": "2023-10-31",
+    "positions": [
+      {
+        "title": "ASP.NET Web Microservices",
+        "durationMonths": 14,
+        "points": [
+          "Backend εργαλεία με database migrations",
+          "Integration και unit tests για αξιοπιστία και πρόληψη παλινδρομήσεων",
+          "CI/CD pipelines και ευέλικτη ροή εργασίας της ομάδας"
+        ],
+        "tags": [
+          "ASP.NET",
+          "EF Core",
+          "Docker DevOps",
+          "Jenkins Pipelines",
+          "Scrum and Agile",
+          "Jira and Confluence"
+        ]
+      },
+      {
+        "title": "Έλεγχος Ποιότητας (QA Testing)",
+        "durationMonths": 10,
+        "points": [
+          "Έλεγχος UI/UX από την οπτική του τελικού χρήστη σε εικονικές μηχανές",
+          "Αυτοματοποίηση end-to-end ελέγχων και δομημένη τεκμηρίωση ελέγχων"
+        ],
+        "tags": [
+          "Selenium",
+          "TestRail",
+          "E2E Testing",
+          "Virtual Machines"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Metro AEBE",
+    "location": "Αθήνα",
+    "summary": "Εμπορική και βιομηχανική εταιρεία τροφίμων. Θέση με ελληνική γλώσσα.",
+    "startDate": "2020-10-01",
+    "endDate": "2021-08-31",
+    "positions": [
+      {
+        "title": "Εφαρμογή για Android",
+        "durationMonths": 6,
+        "points": [
+          "Εφαρμογή κινητής επεξεργασίας πληρωμών για ταμίες",
+          "UX προσαρμοσμένο στη συσκευή και σταθερές καθημερινές ροές"
+        ],
+        "tags": [
+          ".NET Xamarin",
+          "Android",
+          "MVVM"
+        ]
+      },
+      {
+        "title": "Εφαρμογή VB Access",
+        "durationMonths": 4,
+        "points": [
+          "Ενημερώσεις της εφαρμογής ταμείου"
+        ],
+        "tags": [
+          "VB Access",
+          "MSSQL",
+          "IIS",
+          "Consulting"
+        ]
+      }
+    ]
+  }
+]

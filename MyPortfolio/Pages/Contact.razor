@@ -5,18 +5,17 @@
 
 @inject ILocalizationService LocalizationService
 
+<PageTitle>@LocalizationService.GetText("contact.pageTitle")</PageTitle>
+
 <div class="ct">
     <header class="ct-head">
         <p class="ct-eyebrow">@LocalizationService.GetText("contact.eyebrow")</p>
         <h1>@LocalizationService.GetText("contact.title")</h1>
-        <p class="ct-lead">
-            Open to new roles, freelance work and good conversations about software.
-            Reach me directly through any of the channels below.
-        </p>
+        <p class="ct-lead">@LocalizationService.GetText("contact.lead")</p>
     </header>
 
     <div class="ct-body">
-        <section class="ct-details" aria-label="Contact details">
+        <section class="ct-details" aria-label="@LocalizationService.GetText("contact.details")">
             @foreach (var item in details)
             {
                 <div class="ct-item">
@@ -72,10 +71,10 @@
         new(LocalizationService.GetText("contact.email"), "georgdimopoulos@gmail.com", "mailto:georgdimopoulos@gmail.com",
 MailIcon),
         new(LocalizationService.GetText("contact.phone"), "+49 151 57880946", "tel:+4915157880946", PhoneIcon),
-        new(LocalizationService.GetText("contact.location"), "Munich, 80804, Germany", null, PinIcon),
-        new(LocalizationService.GetText("contact.linkedin"), "linkedin.com/in/georgios-dimopoulos21",
+        new(LocalizationService.GetText("contact.location"), LocalizationService.GetText("contact.locationValue"), null, PinIcon),
+        new("LinkedIn","linkedin.com/in/georgios-dimopoulos21",
 "https://www.linkedin.com/in/georgios-dimopoulos21/", LinkedInIcon),
-        new(LocalizationService.GetText("contact.github"), "github.com/GeorgiosDimopoulos",
+        new("GitHub","github.com/GeorgiosDimopoulos",
 "https://github.com/GeorgiosDimopoulos", GitHubIcon),
         ];
     }

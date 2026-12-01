@@ -1,14 +1,14 @@
 @page "/"
+@using MyPortfolio.Services
+
+@inject ILocalizationService LocalizationService
 
 <div class="hd">
     <section class="hd-hero">
         <div class="hd-hero-text">
             <h1 class="hd-name">Georgios Dimopoulos</h1>
-            <p class="hd-eyebrow">Full-Stack Software Developer · Munich · 33</p>
-            <p class="hd-lead">
-                I build backend services and web applications, primarily with C# and .NET,
-                with experience in payment systems, automotive software and industrial automation.
-            </p>
+            <p class="hd-eyebrow">@LocalizationService.GetText("home.eyebrow")</p>
+            <p class="hd-lead">@LocalizationService.GetText("home.lead")</p>
             @* <ul class="hd-stack" aria-label="Main technologies">
                 <li>.NET / C#</li>
                 <li>SQL</li>
@@ -24,44 +24,44 @@
 
         <div class="hd-portrait">
             <div class="hd-portrait-frame">
-                <img src="images/me.jpg" alt="Georgios Dimopoulos" />
+                <img src="images/me.jpg" alt="@LocalizationService.GetText("home.portraitAlt")" />
             </div>
         </div>
     </section>
 
-    <nav class="hd-tiles" aria-label="Explore">
+    <nav class="hd-tiles" aria-label="@LocalizationService.GetText("home.exploreLabel")">
         <a class="hd-tile" href="/work">
             <img src="images/office.jpg" alt="" loading="lazy" style="object-position: center 40%;" />
             <span class="hd-tile-text">
-                <span class="hd-tile-title">Work</span>
-                <span class="hd-tile-caption">Multiple roles across different, modern and complicated projects.</span>
+                <span class="hd-tile-title">@LocalizationService.GetText("home.work.title")</span>
+                <span class="hd-tile-caption">@LocalizationService.GetText("home.work.caption")</span>
             </span>
         </a>
         <a class="hd-tile" href="/projects">
             <img src="images/project.jpg" alt="" loading="lazy" style="object-position: left top;" />
             <span class="hd-tile-text">
-                <span class="hd-tile-title">Projects &amp; Skills</span>
-                <span class="hd-tile-caption">My main technologies, side projects and links to the code.</span>
+                <span class="hd-tile-title">@LocalizationService.GetText("home.projects.title")</span>
+                <span class="hd-tile-caption">@LocalizationService.GetText("home.projects.caption")</span>
             </span>
         </a>
         <a class="hd-tile" href="/studies">
             <img src="images/uni.png" alt="" loading="lazy" style="object-position: center;" />
             <span class="hd-tile-text">
-                <span class="hd-tile-title">Studies</span>
-                <span class="hd-tile-caption">Integrated Master's in Informatics, with side projects.</span>
+                <span class="hd-tile-title">@LocalizationService.GetText("home.studies.title")</span>
+                <span class="hd-tile-caption">@LocalizationService.GetText("home.studies.caption")</span>
             </span>
         </a>
         <a class="hd-tile" href="/life">
             <img src="images/countryside.png" alt="" loading="lazy" style="object-position: center;" />
             <span class="hd-tile-text">
-                <span class="hd-tile-title">Life</span>
-                <span class="hd-tile-caption">Athens → Stuttgart → Samos → Munich: places that shaped me</span>
+                <span class="hd-tile-title">@LocalizationService.GetText("home.life.title")</span>
+                <span class="hd-tile-caption">@LocalizationService.GetText("home.life.caption")</span>
             </span>
         </a>
     </nav>
 
     <p class="hd-cta">
-        Have a project or a role in mind? I'm always happy to hear about interesting work.
-        <a href="/contact">Get in touch</a>
+        @LocalizationService.GetText("home.cta")
+        <a href="/contact">@LocalizationService.GetText("home.ctaLink")</a>
     </p>
 </div>

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Γερμανικά",
+    "certificate": "TestDaF",
+    "level": "C1",
+    "experiences": [
+      "Ομιλία για 6 μήνες στη Volke Consulting GmbH",
+      "Ομιλία για 2 χρόνια στη TSG Solutions Group"
+    ]
+  },
+  {
+    "name": "Αγγλικά",
+    "certificate": "Cambridge FCE",
+    "level": "B2",
+    "experiences": [
+      "Άπταιστη ομιλία για 2 χρόνια στη Grenzebach GmbH",
+      "Άπταιστη ομιλία για 2 χρόνια στη TSG Solutions Group"
+    ]
+  }
+]
