@@ -2,6 +2,7 @@ namespace MyPortfolio.Services;
 
 public interface ILocalizationService
 {
-    public string CurrentLanguage { get; }
+    string CurrentLanguage { get; }
+    string GetText(string key);
     Task LoadAsync(string language);
 }

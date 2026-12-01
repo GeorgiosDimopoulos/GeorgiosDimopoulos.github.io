@@ -1,4 +1,8 @@
 ﻿@using MudBlazor
+@using MyPortfolio.Services
+
+@inject ILocalizationService LocalizationService
+
 @inherits LayoutComponentBase
 
 <MudThemeProvider />
@@ -8,12 +12,12 @@
 <div class="app-root">
     <header class="site-header">
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Home</a>
-            <a href="/work">Work</a>
-            <a href="/projects">Projects</a>
-            <a href="/studies">Studies</a>
-            <a href="/life">Life</a>
-            <a href="/contact">Contact</a>
+            <a href="/">@LocalizationService.GetText("nav.home")</a>
+            <a href="/work">@LocalizationService.GetText("nav.work")</a>
+            <a href="/projects">@LocalizationService.GetText("nav.projects")</a>
+            <a href="/studies">@LocalizationService.GetText("nav.studies")</a>
+            <a href="/life">@LocalizationService.GetText("nav.life")</a>
+            <a href="/contact">@LocalizationService.GetText("nav.contact")</a>
         </nav>
     </header>
 
@@ -21,7 +25,7 @@
         @Body
     </main>
     <footer class="site-footer">
-        <span>Georgios Dimopoulos</span>
-        <span>Software developer · Munich, Germany</span>
+        <span>@LocalizationService.GetText("footer.name")</span>
+        <span>@LocalizationService.GetText("footer.role")</span>
     </footer>
 </div>

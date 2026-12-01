@@ -18,4 +18,7 @@ builder.Services.AddScoped<ILocalizationService, LocalizationService>();
 
 builder.Services.AddMudServices();
 
-await builder.Build().RunAsync();
+var host = builder.Build();
+
+await host.Services.GetRequiredService<ILocalizationService>().LoadAsync("en");
+await host.RunAsync();
