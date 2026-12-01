@@ -1,12 +1,14 @@
 @page "/contact"
-@using MyPortfolio.Models
 
-@* Contact page. Styles live in wwwroot/css/app.css (Contact page section). *@
+@using MyPortfolio.Models
+@using MyPortfolio.Services
+
+@inject ILocalizationService LocalizationService
 
 <div class="ct">
     <header class="ct-head">
-        <p class="ct-eyebrow">Contact</p>
-        <h1>Let's talk</h1>
+        <p class="ct-eyebrow">@LocalizationService.GetText("contact.eyebrow")</p>
+        <h1>@LocalizationService.GetText("contact.title")</h1>
         <p class="ct-lead">
             Open to new roles, freelance work and good conversations about software.
             Reach me directly through any of the channels below.
@@ -19,7 +21,9 @@
             {
                 <div class="ct-item">
                     <span class="ct-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="@item.Icon" /></svg>
+                        <svg viewBox="0 0 24 24">
+                            <path d="@item.Icon" />
+                        </svg>
                     </span>
                     <div class="ct-text">
                         <span class="ct-label">@item.Label</span>
@@ -29,23 +33,28 @@
                         }
                         else
                         {
-                            <a class="ct-value" href="@item.Href" target="@(item.Href.StartsWith("http") ? "_blank" : null)" rel="noopener">@item.Value</a>
+                            <a class="ct-value" href="@item.Href" target="@(item.Href.StartsWith("http") ? "_blank" : null)"
+                               rel="noopener">@item.Value</a>
                         }
                     </div>
                 </div>
             }
             <div class="ct-item">
                 <span class="ct-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-1.5 13L6.5 12l1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z" /></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path
+                        d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-1.5 13L6.5 12l1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z" />
+                    </svg>
                 </span>
                 <div class="ct-text">
-                    <span class="ct-label">Availability</span>
-                    <span class="ct-value"><span class="ct-dot" aria-hidden="true"></span>Open to opportunities</span>
+                    <span class="ct-label">@LocalizationService.GetText("contact.availability")</span>
+                    <span class="ct-value"><span class="ct-dot"
+                                                     aria-hidden="true"></span>@LocalizationService.GetText("contact.open")</span>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </div>
-</div>
 
 @code {
     // Simple 24x24 icon paths
@@ -55,12 +64,19 @@
     private const string LinkedInIcon = "M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2.5 7v7.5H9V10H6.5Zm1.25-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM11 10v7.5h2.5v-4c0-1.1.6-1.6 1.4-1.6.8 0 1.1.6 1.1 1.6v4h2.5v-4.6c0-2.2-1.2-3.1-2.8-3.1-1.2 0-1.9.6-2.2 1.1V10H11Z";
     private const string GitHubIcon = "M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z";
 
-    private readonly ContactDetail[] details =
+    private ContactDetail[] details = [];
+
+    protected override void OnInitialized()
     {
-        new("Email", "georgdimopoulos@gmail.com", "mailto:georgdimopoulos@gmail.com", MailIcon),
-        new("Phone", "+49 151 57880946", "tel:+4915157880946", PhoneIcon),
-        new("Location", "Munich, 80804, Germany", null, PinIcon),
-        new("LinkedIn", "linkedin.com/in/georgios-dimopoulos21", "https://www.linkedin.com/in/georgios-dimopoulos21/", LinkedInIcon),
-        new("GitHub", "github.com/GeorgiosDimopoulos", "https://github.com/GeorgiosDimopoulos", GitHubIcon),
-    };
+        details =[
+        new(LocalizationService.GetText("contact.email"), "georgdimopoulos@gmail.com", "mailto:georgdimopoulos@gmail.com",
+MailIcon),
+        new(LocalizationService.GetText("contact.phone"), "+49 151 57880946", "tel:+4915157880946", PhoneIcon),
+        new(LocalizationService.GetText("contact.location"), "Munich, 80804, Germany", null, PinIcon),
+        new(LocalizationService.GetText("contact.linkedin"), "linkedin.com/in/georgios-dimopoulos21",
+"https://www.linkedin.com/in/georgios-dimopoulos21/", LinkedInIcon),
+        new(LocalizationService.GetText("contact.github"), "github.com/GeorgiosDimopoulos",
+"https://github.com/GeorgiosDimopoulos", GitHubIcon),
+        ];
+    }
 }

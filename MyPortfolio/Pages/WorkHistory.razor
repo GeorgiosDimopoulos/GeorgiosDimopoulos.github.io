@@ -6,19 +6,20 @@
 @using MyPortfolio.Services
 
 @inject IJobsService JobsService
+@inject ILocalizationService LocalizationService
 
-<PageTitle>Work | Georgios Dimopoulos</PageTitle>
+<PageTitle>@LocalizationService.GetText("work.pageTitle")</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="portfolio-page work-page">
     <MudPaper Elevation="0" Class="w-100">
         <header class="work-header">
-            <MudText Typo="Typo.h3" Class="mb-1">Work</MudText>
-            <MudText Typo="Typo.subtitle1" Class="mb-4">Professional experience across several large, modern projects.</MudText>
+            <MudText Typo="Typo.h3" Class="mb-1">@LocalizationService.GetText("work.title")</MudText>
+            <MudText Typo="Typo.subtitle1" Class="mb-4">@LocalizationService.GetText("work.subtitle")</MudText>
         </header>
 
         @if (_loadFailed)
         {
-            <MudAlert Severity="Severity.Error">Could not load this section.</MudAlert>
+            <MudAlert Severity="Severity.Error">@LocalizationService.GetText("common.loadFailed")</MudAlert>
         }
         else if (_jobs is null)
         {
@@ -47,7 +48,7 @@
                                     @role.Title
                                     @if (role.DurationMonths is not null)
                                     {
-                                        <span class="work-role-duration">@role.DurationMonths months</span>
+                                        <span class="work-role-duration">@string.Format(LocalizationService.GetText("work.months"), role.DurationMonths)</span>
                                     }
                                 </h3>
                                 <ul class="work-points">
@@ -87,8 +88,8 @@
         }
     }
 
-    private static string FormatPeriod(Job job) =>
-        $"{FormatMonth(job.StartDate)} – {(job.EndDate is { } end ? FormatMonth(end) : "Present")}";
+    private string FormatPeriod(Job job) =>
+        $"{FormatMonth(job.StartDate)} – {(job.EndDate is { } end ? FormatMonth(end) : LocalizationService.GetText("work.present"))}";
 
     private static string FormatMonth(DateOnly date) =>
         date.ToString("MMM yyyy", CultureInfo.InvariantCulture);

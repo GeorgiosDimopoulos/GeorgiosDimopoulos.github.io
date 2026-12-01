@@ -4,21 +4,22 @@
 @using MyPortfolio.Models
 @using MyPortfolio.Services
 
+@inject ILocalizationService LocalizationService
 @inject IPortfolioService PortfolioService
 
-<PageTitle>Projects &amp; Skills | Georgios Dimopoulos</PageTitle>
+<PageTitle>@LocalizationService.GetText("projects.pageTitle")</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="portfolio-page studies-page projects-page">
     <MudStack Spacing="3">
         <MudPaper Elevation="0" Class="studies-profile pa-5">
-            <MudText Typo="Typo.overline" Class="studies-eyebrow">BUILDING &amp; SHARING</MudText>
-            <MudText Typo="Typo.h3" Class="studies-title">Projects &amp; Skills</MudText>
-            <MudText Typo="Typo.body1" Class="studies-intro">My main technologies and side projects.</MudText>
+            <MudText Typo="Typo.overline" Class="studies-eyebrow">@LocalizationService.GetText("projects.eyebrow")</MudText>
+            <MudText Typo="Typo.h3" Class="studies-title">@LocalizationService.GetText("projects.title")</MudText>
+            <MudText Typo="Typo.body1" Class="studies-intro">@LocalizationService.GetText("projects.intro")</MudText>
         </MudPaper>
 
         <div class="sk-grid">
             <section class="sk-card">
-                <h2>Backend</h2>
+                <h2>@LocalizationService.GetText("projects.backend")</h2>
                 <ul>
                     <li>ASP.NET Core</li>
                     <li>Java Spring Boot</li>
@@ -26,7 +27,7 @@
                 </ul>
             </section>
             <section class="sk-card">
-                <h2>Frontend &amp; Mobile</h2>
+                <h2>@LocalizationService.GetText("projects.frontend")</h2>
                 <ul>
                     <li>Blazor</li>
                     <li>MAUI</li>
@@ -36,7 +37,7 @@
                 </ul>
             </section>
             <section class="sk-card">
-                <h2>Data</h2>
+                <h2>@LocalizationService.GetText("projects.data")</h2>
                 <ul>
                     <li>SQL Server</li>
                     <li>PostgreSQL</li>
@@ -45,7 +46,7 @@
                 </ul>
             </section>
             <section class="sk-card">
-                <h2>DevOps &amp; Testing</h2>
+                <h2>@LocalizationService.GetText("projects.devops")</h2>
                 <ul>
                     <li>Docker</li>
                     <li>GitHub Actions</li>
@@ -57,7 +58,7 @@
 
         @if (_loadFailed)
         {
-            <MudAlert Severity="Severity.Error">Could not load this section.</MudAlert>
+            <MudAlert Severity="Severity.Error">@LocalizationService.GetText("common.loadFailed")</MudAlert>
         }
         else if (_projects is null)
         {
@@ -66,7 +67,7 @@
         else
         {
             <MudPaper Elevation="0" Class="studies-projects projects-repos pa-4">
-                <MudText Typo="Typo.subtitle2" Class="studies-eyebrow">Public GitHub projects</MudText>
+                <MudText Typo="Typo.subtitle2" Class="studies-eyebrow">@LocalizationService.GetText("projects.repos")</MudText>
                 <ul class="studies-list">
                     @foreach (var project in _projects)
                     {
@@ -82,12 +83,12 @@
             <MudButton Href="https://github.com/GeorgiosDimopoulos" Target="_blank" rel="noopener noreferrer"
                        Variant="Variant.Filled" Color="Color.Success" Size="Size.Large" FullWidth="true"
                        StartIcon="@Icons.Custom.Brands.GitHub" Class="projects-github">
-                See all my projects on GitHub
+                @LocalizationService.GetText("projects.allOnGithub")
             </MudButton>
 
             <MudButton Href="/studies#hackathons" Variant="Variant.Outlined" Color="Color.Success" FullWidth="true"
                        EndIcon="@Icons.Material.Filled.ArrowForward" Class="projects-hackathons">
-                Want to see my extra projects from hackathons during my studies?
+                @LocalizationService.GetText("projects.hackathonsLink")
             </MudButton>
         }
     </MudStack>
