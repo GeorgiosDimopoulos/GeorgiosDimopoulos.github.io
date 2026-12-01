@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Stelexaras Camps App",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/StelexarasApp",
+    "tech": ".NET C#",
+    "description": "Ein Verwaltungssystem für Sommercamps. Es hilft dem Camp-Personal (Personalwesen und Gruppenleiter), die Organisation der Kinder, das Personal und die Camp-Struktur (z. B. Zelte, Gemeinschaften) in Echtzeit zu verfolgen."
+  },
+  {
+    "name": "Spotify Songs Tracker",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/SpotifySongsTracker",
+    "tech": "ASP.NET C#",
+    "description": "SpotifySongsTracker hilft Nutzern, ihre Lieblings-Playlists und -Songs auf Spotify zu verfolgen. Die App nutzt Spotify-OAuth zur Authentifizierung, und Nutzer müssen ihre eigenen Zugangsdaten angeben."
+  },
+  {
+    "name": "UEFA Ranking App",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/UEFA-Ranking-App",
+    "tech": "Blazor C#",
+    "description": "FootballRankings verfolgt Ranglisten auf Basis der UEFA-Europapokalspiele in den drei Hauptwettbewerben. Dieses Projekt ist nur für die nicht-kommerzielle Nutzung bestimmt."
+  },
+  {
+    "name": "Greek Müncheners",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/GreekMuencheners",
+    "tech": "HTML - CSS",
+    "description": "Eine Website für die griechische Community in München, entwickelt mit Blazor. Sie enthält einen Kalender mit kommenden Veranstaltungen, eine Liste der WhatsApp-Gruppen der Community, ein Kontaktformular und eine Übersicht vergangener Veranstaltungen."
+  },
+  {
+    "name": "Volleyball Notie",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/VolleyNotie",
+    "tech": "Python",
+    "description": "Ein Python-Scraper, der den öffentlichen HTML-Inhalt einer Volleyball-Spielplan-Website prüft und uns per E-Mail über neue Spiele benachrichtigt."
+  },
+  {
+    "name": "Emergy",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/Emergy",
+    "tech": "WPF und Xamarin C#",
+    "description": "SOS-Anwendung (Xamarin Forms) für Nutzer, die sich verirrt haben, mit einer Anwendung für kommunale Dienste (WPF), um sie zu finden."
+  },
+  {
+    "name": "Thesis",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/Thesis",
+    "tech": "Jupyter Notebook und Python",
+    "description": "Abschlussarbeit: eine Analyse, wie die von fast.ai entwickelte Technik Universal Language Model Fine-tuning (ULMFiT) für Aufgaben der Textkategorisierung eingesetzt werden kann."
+  },
+  {
+    "name": "MyEncryptedMessaging",
+    "repoUrl": "https://github.com/GeorgiosDimopoulos/MyEncryptedMessaging",
+    "tech": "Console C#",
+    "description": "Cloud-Sicherheit – ein einfacher Versuch verschlüsselter Nachrichten. Nachrichten werden mit einem Trick auf Basis echter Zeitspannen kodiert und dekodiert."
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Jetzt in München",
+    "country": "Deutschland",
+    "duration": "3 Jahre",
+    "icon": "city",
+    "place": "München, Deutschland · Softwareentwickler",
+    "description": "2 Jobs als Entwickler mit mittlerer Berufserfahrung"
+  },
+  {
+    "title": "Arbeit in Athen",
+    "country": "Griechenland",
+    "duration": "3 Jahre",
+    "icon": "work",
+    "place": "Athen, Griechenland",
+    "description": "2 Jobs als Junior-Entwickler"
+  },
+  {
+    "title": "Studium auf Samos",
+    "country": "Griechenland",
+    "duration": "5 Jahre",
+    "icon": "school",
+    "place": "Universität der Ägäis · Samos, Griechenland",
+    "description": "ICSD, Informatik, Bachelor und Master"
+  },
+  {
+    "title": "Jugend in Stuttgart",
+    "country": "Deutschland",
+    "duration": "3 Jahre",
+    "icon": "flight",
+    "description": "1,5 Jahre Deutschunterricht · 1 Jahr Informatikstudium"
+  },
+  {
+    "title": "Kindheit in Athen",
+    "country": "Griechenland",
+    "duration": "Bis zum Alter von 18",
+    "icon": "child",
+    "place": "Athen, Griechenland"
+  }
+]

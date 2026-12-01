@@ -1,0 +1,53 @@
+[
+  {
+    "title": "Bachelor & Master in Softwaretechnik",
+    "department": "Informatik",
+    "university": "Universität der Ägäis",
+    "location": "Samos, Griechenland",
+    "startYear": 2014,
+    "endYear": 2019,
+    "badge": "Abschluss",
+    "description": "Studium der Softwaretechnik, ergänzt durch praktische Teamprojekte und Veranstaltungen mit der breiteren Technologie-Community.",
+    "lessons": [],
+    "lessonGroups": [
+      { "name": "Programmierung", "lessons": ["Java-Programmierung", "Datenstrukturen", "Algorithmen & Komplexität", "Internetprogrammierung"] },
+      { "name": "Softwaretechnik", "lessons": ["Softwaretechnologie", "Analyse & Entwurf", "IT-Projektmanagement"] },
+      { "name": "Daten & KI", "lessons": ["Datenbanken I & II", "Künstliche Intelligenz"] },
+      { "name": "Systeme & Netzwerke", "lessons": ["Rechnernetze", "Verteilte Systeme", "Rechnerarchitektur", "Sicherheit"] },
+      { "name": "Mathematik", "lessons": ["Diskrete Mathematik", "Lineare Algebra", "Wahrscheinlichkeit & Statistik"] }
+    ],
+    "programmingLanguages": [
+      "Java",
+      "C#",
+      "C++",
+      "HTML",
+      "CSS",
+      "Xamarin Android",
+      "Assembly",
+      "C"
+    ],
+    "projects": [
+      "Scrabble",
+      "Taschenrechner",
+      "Währungsrechner",
+      "Bingo-Spiel"
+    ]
+  },
+  {
+    "title": "Informatik",
+    "university": "Universität Stuttgart · Vaihingen",
+    "location": "Stuttgart, Deutschland",
+    "startYear": 2013,
+    "endYear": 2014,
+    "note": "2 Semester",
+    "lessons": [
+      "Programmierung",
+      "Physik 1",
+      "Elektrotechnische GL",
+      "Datenstrukturen und Algorithmen",
+      "Höhere Mathematik 1"
+    ],
+    "programmingLanguages": [],
+    "projects": []
+  }
+]

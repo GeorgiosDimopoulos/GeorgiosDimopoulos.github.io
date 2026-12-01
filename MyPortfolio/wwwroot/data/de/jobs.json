@@ -1,0 +1,142 @@
+[
+  {
+    "company": "TSG Group",
+    "location": "München",
+    "summary": "Technische Entwicklung im Bereich Tankstellenlösungen. Deutsch- und englischsprachige Position.",
+    "startDate": "2024-10-01",
+    "endDate": "2026-08-31",
+    "positions": [
+      {
+        "title": "Webentwicklung",
+        "durationMonths": 12,
+        "points": [
+          "Webanwendung zur Tankstellenverwaltung (Hauptprojekt)",
+          "APIs, Validierung und Integrationstests für Transaktionen, Konten und Gutscheine",
+          "UI: Datentabellen, Filter, Sortierung, Dialoge, Fehlerbehandlung und Benachrichtigungen"
+        ],
+        "tags": [
+          ".NET",
+          "Blazor",
+          "GitHub",
+          "REST APIs",
+          "Unit- & Integrationstests",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "durationMonths": 10,
+        "title": "Python auf dem Raspberry Pi",
+        "points": [
+          "Python-Anwendung auf Raspberry-Pi-Geräten über das Terminal eingerichtet und konfiguriert",
+          "Kleine, isolierte Anpassungen an einem produktiven Legacy-Projekt"
+        ],
+        "tags": [
+          "Python",
+          "Raspberry Pi",
+          "Terminals",
+          "Testen"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Volke Consulting Engineers",
+    "location": "BMW Group, München",
+    "summary": "Technische Entwicklung im Automobilbereich. Deutschsprachige Position.",
+    "startDate": "2024-02-01",
+    "endDate": "2024-07-31",
+    "positions": [
+      {
+        "title": "Backend- und Datenbankentwicklung",
+        "durationMonths": 6,
+        "points": [
+          "Desktop-Frontend mit Remote-Datenzugriff",
+          "Middleware für Service-Orchestrierung und Integrationen",
+          "Datenbankskripte: Abfragen, Prozeduren, Wartung",
+          "Übergaben, Dokumentation und teamübergreifende Zusammenarbeit auf Deutsch"
+        ],
+        "tags": [
+          ".NET WPF",
+          "gRPC Data",
+          "Java Spring Boot",
+          "Oracle PL/SQL"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Grenzebach Maschinenbau GmbH Hellas",
+    "location": "Athen",
+    "summary": "Robotik und Industrieautomatisierung für das Glasschneiden. Englischsprachige Position.",
+    "startDate": "2021-09-01",
+    "endDate": "2023-10-31",
+    "positions": [
+      {
+        "title": "ASP.NET-Web-Microservices",
+        "durationMonths": 14,
+        "points": [
+          "Backend-Tools mit Datenbankmigrationen",
+          "Integrations- und Unit-Tests für Zuverlässigkeit und zur Vermeidung von Regressionen",
+          "CI/CD-Pipelines und agiler Teamworkflow"
+        ],
+        "tags": [
+          "ASP.NET",
+          "EF Core",
+          "Docker DevOps",
+          "Jenkins Pipelines",
+          "Scrum und Agile",
+          "Jira und Confluence"
+        ]
+      },
+      {
+        "title": "Qualitätssicherung und Testing",
+        "durationMonths": 10,
+        "points": [
+          "UI/UX-Tests aus Endnutzersicht auf virtuellen Maschinen",
+          "End-to-End-Testautomatisierung und strukturierte Testdokumentation"
+        ],
+        "tags": [
+          "Selenium",
+          "TestRail",
+          "E2E-Tests",
+          "Virtuelle Maschinen"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Metro AEBE",
+    "location": "Athen",
+    "summary": "Handels- und Industrieunternehmen für Lebensmittel. Griechischsprachige Position.",
+    "startDate": "2020-10-01",
+    "endDate": "2021-08-31",
+    "positions": [
+      {
+        "title": "Android-Mobilanwendung",
+        "durationMonths": 6,
+        "points": [
+          "Mobile Zahlungs-App für Kassierer",
+          "Geräteorientierte UX und stabile Abläufe im Tagesgeschäft"
+        ],
+        "tags": [
+          ".NET Xamarin",
+          "Android",
+          "MVVM"
+        ]
+      },
+      {
+        "title": "VB-Access-Anwendung",
+        "durationMonths": 4,
+        "points": [
+          "Aktualisierungen der Kassenanwendung"
+        ],
+        "tags": [
+          "VB Access",
+          "MSSQL",
+          "IIS",
+          "Beratung"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Deutsch",
+    "certificate": "TestDaF",
+    "level": "C1",
+    "experiences": [
+      "6 Monate lang gesprochen bei Volke Consulting GmbH",
+      "2 Jahre lang gesprochen bei TSG Solutions Group"
+    ]
+  },
+  {
+    "name": "Englisch",
+    "certificate": "Cambridge FCE",
+    "level": "B2",
+    "experiences": [
+      "2 Jahre lang fließend gesprochen bei Grenzebach GmbH",
+      "2 Jahre lang fließend gesprochen bei TSG Solutions Group"
+    ]
+  }
+]
